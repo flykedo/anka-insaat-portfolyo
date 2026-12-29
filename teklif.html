@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anka İnşaat & Mühendislik | Teklif Al</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Anka İnşaat & Mühendislik</h1>
+        <p>Projeniz İçin Teknik ve Mali Teklif Talep Formu</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="projeler.html">Tamamlanan Projeler</a></li>
+                <li><a href="teklif.html">Teklif Al</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda & İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <section>
+            <h2>Teklif İsteme Formu</h2>
+            <p>Aşağıdaki alanları doldurarak mühendislik ve taahhüt ekibimizden ön teklif talep edebilirsiniz.</p>
+
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>İletişim Bilgileri</legend>
+
+                    <p>
+                        <label for="ad-soyad">Ad Soyad / Kurum Adı *:</label><br>
+                        <input type="text" id="ad-soyad" name="ad_soyad" placeholder="Örn: Ahmet Yılmaz" required>
+                    </p>
+
+                    <p>
+                        <label for="eposta">E-posta Adresi *:</label><br>
+                        <input type="email" id="eposta" name="eposta" placeholder="ornek@firma.com" required>
+                    </p>
+
+                    <p>
+                        <label for="telefon">Telefon Numarası *:</label><br>
+                        <input type="tel" id="telefon" name="telefon" placeholder="05XX XXX XX XX" required>
+                    </p>
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Proje Detayları</legend>
+
+                    <p>
+                        <label for="proje-turu">Proje Türü *:</label><br>
+                        <select id="proje-turu" name="proje_turu" required>
+                            <option value="">Seçiniz...</option>
+                            <option value="konut">Konut / Site</option>
+                            <option value="endustriyel">Endüstriyel Tesis / Fabrika</option>
+                            <option value="ticari">Ticari Alan / İş Merkezi</option>
+                            <option value="altyapi">Mühendislik / Altyapı</option>
+                            <option value="restorasyon">Güçlendirme / Renovasyon</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="konum">Proje Konumu (İl / İlçe) *:</label><br>
+                        <input type="text" id="konum" name="konum" placeholder="Örn: Diyarbakır / Yenişehir" required>
+                    </p>
+
+                    <p>
+                        <label for="alan-m2">Tahmini İnşaat Alanı (m²) *:</label><br>
+                        <input type="number" id="alan-m2" name="alan_m2" min="50" max="500000" step="10" placeholder="Örn: 2500" required>
+                    </p>
+
+                    <p>
+                        <label for="hedef-yil">Hedeflenen Teslim Yılı *:</label><br>
+                        <input type="number" id="hedef-yil" name="hedef_yil" min="2026" max="2035" value="2027" required>
+                    </p>
+
+                    <p>
+                        <label for="aciklama">Proje Kapsamı ve Notlar:</label><br>
+                        <textarea id="aciklama" name="aciklama" rows="5" cols="45" placeholder="Zemin etüdü durumu, kat sayısı, anahtar teslim talebi vb. detayları yazabilirsiniz."></textarea>
+                    </p>
+                </fieldset>
+
+                <br>
+
+                <p>
+                    <input type="checkbox" id="onay" name="onay" required>
+                    <label for="onay">Paylaştığım bilgilerin teklif hazırlama amacıyla değerlendirilmesini kabul ediyorum.</label>
+                </p>
+
+                <p>
+                    <button type="submit">Teklif Talebi Gönder</button>
+                    <button type="reset">Formu Temizle</button>
+                </p>
+
+            </form>
+            <div id="form-sonuc" role="status" aria-live="polite" hidden></div>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Anka İnşaat & Mühendislik. Tüm hakları saklıdır.</p>
+    </footer>
+
+
+<script>
+    const form = document.querySelector("form");
+    const sonucKutusu = document.getElementById("form-sonuc");
+
+    if (form && sonucKutusu) {
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const adInput = form.querySelector('input[type="text"]');
+            const kisi = adInput && adInput.value.trim() ? adInput.value.trim() : "Değerli müşterimiz";
+
+            sonucKutusu.hidden = false;
+            sonucKutusu.innerHTML =
+                "<strong>Talebiniz alındı.</strong> " +
+                kisi +
+                ", ön değerlendirme özeti ekranda oluşturuldu (statik sürümde e-postaya gönderim aktif değil).";
+            form.reset();
+        });
+    }
+
+</script>
+</body>
+</html>
